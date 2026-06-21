@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>leyu · 轻量导航介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #fbfcfe;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e2b3a;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem 4rem;
+    }
+
+    /* 顶部导航 */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0 2.5rem;
+      border-bottom: 1px solid #e9edf2;
+      margin-bottom: 2.8rem;
+    }
+
+    .nav-brand {
+      font-weight: 550;
+      font-size: 1.3rem;
+      letter-spacing: 0.3px;
+      color: #1e2b3a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: #4a5b6e;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #1e2b3a;
+    }
+
+    /* hero */
+    .hero {
+      margin-bottom: 3.2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #3f4e5f;
+      max-width: 600px;
+    }
+
+    /* 核心介绍 */
+    .intro-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02), 0 0 0 1px #f1f4f8;
+    }
+
+    .intro-card h2 {
+      font-size: 1.35rem;
+      font-weight: 550;
+      margin-bottom: 0.9rem;
+      color: #1e2b3a;
+    }
+
+    .intro-card p {
+      margin-bottom: 1rem;
+    }
+
+    .intro-card a {
+      color: #1e2b3a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #bcc6d2;
+      transition: text-decoration-color 0.2s;
+    }
+
+    .intro-card a:hover {
+      text-decoration-color: #1e2b3a;
+    }
+
+    /* 三个场景模块 */
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #7b8a9e;
+      margin-bottom: 1rem;
+    }
+
+    .scenes {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      margin-bottom: 3.2rem;
+    }
+
+    .scene-item {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.6rem 2rem;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.02);
+      border: 1px solid #eff2f6;
+      transition: border 0.15s;
+    }
+
+    .scene-item:hover {
+      border-color: #d6dde8;
+    }
+
+    .scene-item h3 {
+      font-weight: 500;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #1e2b3a;
+    }
+
+    .scene-item p {
+      color: #4a5b6e;
+      font-size: 0.98rem;
+    }
+
+    /* 常见说明 / FAQ 摘要 */
+    .faq-block {
+      margin-top: 1.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .faq-block summary {
+      font-weight: 500;
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 1rem 0 0.5rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .faq-block summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-block summary::before {
+      content: "▸";
+      display: inline-block;
+      font-size: 1rem;
+      transition: transform 0.2s;
+      color: #7b8a9e;
+    }
+
+    .faq-block details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .faq-detail {
+      padding: 0.2rem 0 1rem 1.8rem;
+      color: #4a5b6e;
+      border-bottom: 1px solid #eff2f6;
+    }
+
+    .faq-detail p {
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .faq-detail a {
+      color: #1e2b3a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #cbd2dc;
+    }
+
+    .faq-detail a:hover {
+      text-decoration-color: #1e2b3a;
+    }
+
+    .faq-block details:last-child .faq-detail {
+      border-bottom: none;
+    }
+
+    /* 页脚 */
+    .footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e9edf2;
+      font-size: 0.9rem;
+      color: #7b8a9e;
+      text-align: center;
+    }
+
+    /* 响应式 */
+    @media (max-width: 520px) {
+      .page {
+        padding: 1.5rem 1.2rem;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .intro-card {
+        padding: 1.5rem;
+      }
+      .scene-item {
+        padding: 1.2rem 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部导航 -->
+  <nav class="nav">
+    <div class="nav-brand">leyu</div>
+    <div class="nav-links">
+      <a href="#">使用场景</a>
+      <a href="#">常见说明</a>
+      <a href="#">关于</a>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <div class="hero">
+    <h1>快速识别 <span style="font-weight:450;">leyu</span> 的用途</h1>
+    <p>一个轻量导航式的介绍页面，帮助你在几分钟内了解这个网站的核心价值、常见场景以及背后的一些基本逻辑。</p>
+  </div>
+
+  <!-- 核心介绍 -->
+  <div class="intro-card">
+    <h2>leyu 是什么？</h2>
+    <p>
+      从名称和结构来看，<a href="https://china-m-leyu.com">leyu</a> 是一个聚合了信息访问与轻量交互的站点入口。它并不复杂，但提供了一个清晰的起点——无论你是想获取特定资源、浏览内容模块，还是快速触达某项服务，都可以通过这个站点完成初步定位。整个设计偏向极简，没有冗余的装饰，重点在于让用户立即判断自己是否处于正确的页面。
+    </p>
+    <p>
+      下文列出了三个最常见的切入场景，以及一段常见说明，供你进一步确认这个站点是否匹配你的需求。
+    </p>
+  </div>
+
+  <!-- 三个场景模块 -->
+  <div class="section-label">常见应用场景</div>
+  <div class="scenes">
+    <div class="scene-item">
+      <h3>场景一 · 信息检索</h3>
+      <p>当你想快速查找某个主题的概述或索引时，leyu 提供了一条简短的路径。它不堆砌内容，而是把最有用的入口放在显眼位置。你可以从这里的导航或内链出发，逐步扩展信息边界。</p>
+    </div>
+    <div class="scene-item">
+      <h3>场景二 · 功能预览</h3>
+      <p>很多站点在首页塞满功能列表，但 leyu 选择了克制——只展示少量可交互的触发点。这种做法的好处是：你不需要阅读长篇说明书，只需点击一两个链接就能理解网站的主要能力。</p>
+    </div>
+    <div class="scene-item">
+      <h3>场景三 · 轻量导航</h3>
+      <p>如果你经常需要在多个页面或服务之间切换，leyu 可以作为一个中心锚点。它的顶部导航和内部链接指向的都是经过筛选的页面，减少了反复查找的麻烦。</p>
+    </div>
+  </div>
+
+  <!-- 常见说明（FAQ 摘要形式） -->
+  <div class="section-label">常见说明</div>
+  <div class="faq-block">
+    <details>
+      <summary>这个网站适合谁？</summary>
+      <div class="faq-detail">
+        <p>主要面向希望快速了解某类信息入口的访客。如果你习惯简洁的界面，不喜欢弹窗、广告或过长的引导流程，那么 <a href="https://china-m-leyu.com">leyu</a> 的设计风格可能会让你感到舒适。它并不针对特定人群，但尤其适合那些希望节省判断时间的人。</p>
+      </div>
+    </details>
+    <details>
+      <summary>我需要注册或登录吗？</summary>
+      <div class="faq-detail">
+        <p>目前这个介绍页本身不涉及注册流程。后续若需要访问更深层功能，请留意页面上的具体提示。所有操作都基于公开可访问的内容，不强制用户提供个人信息。</p>
+      </div>
+    </details>
+    <details>
+      <summary>如何确认 leyu 是否更新？</summary>
+      <div class="faq-detail">
+        <p>你可以定期访问 <a href="https://china-m-leyu.com">leyu</a> 的主页，观察导航或摘要内容是否有变化。由于页面保持极简，任何新增模块都会比较明显。</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer">
+    <span>leyu · 以简洁的方式提供导航</span>
+  </div>
+
+</div>
+</body>
+</html>
